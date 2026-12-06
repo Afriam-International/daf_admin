@@ -1,7 +1,8 @@
 import apiClient from "./apiClient";
 
 export const feedService = {
-  getFeeds: () => apiClient.get("/feed"),
+  getFeeds: ({ page = 1, limit = 50 } = {}) =>
+    apiClient.get("/feed", { params: { page, limit } }),
   createFeed: (payload) => {
     const formData = new FormData();
     Object.entries(payload).forEach(([key, value]) => {

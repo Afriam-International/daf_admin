@@ -300,8 +300,18 @@ export default function SocialFeedPage() {
   const loadFeeds = async () => {
     setLoading(true);
     try {
-      const response = await feedService.getFeeds();
-      setFeeds(response.data.data || []);
+      const all = [];
+      let page = 1;
+      let hasMore = true;
+
+      while (hasMore && page <= 20) {
+        const response = await feedService.getFeeds({ page, limit: 50 });
+        all.push(...(response.data.data || []));
+        hasMore = Boolean(response.data.pagination?.hasMore);
+        page += 1;
+      }
+
+      setFeeds(all);
     } catch (err) {
       setError(err.response?.data?.message || "Unable to load feed posts");
     } finally {

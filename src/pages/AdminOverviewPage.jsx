@@ -79,7 +79,7 @@ export default function AdminOverviewPage() {
             userCount: usersResponse.data.pagination?.total || 0,
             deletionCount: deletionsResponse.data.pagination?.total || 0,
             galleryCount: (galleryResponse.data.data || []).length,
-            feedCount: (feedResponse.data.data || []).length,
+            feedCount: feedResponse.data.pagination?.total ?? (feedResponse.data.data || []).length,
             faqCount: (faqResponse.data.data || []).length,
           });
           setNews(newsResponse.data || []);
